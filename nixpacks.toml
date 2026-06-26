@@ -1,0 +1,12 @@
+# nixpacks config for Railway — installs Tor alongside Node.js
+[phases.setup]
+nixPkgs = ["nodejs_20", "tor"]
+
+[phases.install]
+cmds = ["npm ci --omit=dev || npm install"]
+
+[phases.build]
+cmds = ["echo 'No build step needed'"]
+
+[start]
+cmd = "node src/server.js"

@@ -1,0 +1,16 @@
+# Proxy Pool Rotator for 9router Automation
+#
+# Deploys to Railway. Acts as an HTTP CONNECT proxy that 9router's bulk
+# automation workers connect to. Each outbound connection is routed through
+# an upstream SOCKS5 proxy (Tor by default, or residential proxies if configured).
+#
+# ⚠️ WARNING: Railway IPs are datacenter IPs. Google WILL flag bulk logins
+# from datacenter IPs. For production, set PROXY_SOURCE=static or api with
+# real residential proxies (Webshare, IPRoyal, Bright Data, etc.).
+
+[deploy]
+startCommand = "node src/server.js"
+healthcheckPath = "/health"
+healthcheckTimeout = 30
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3
